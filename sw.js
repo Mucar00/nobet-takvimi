@@ -1,5 +1,5 @@
-const CACHE = "nobet-takvimi-v3-premium";
-const FILES = ["./", "./index.html", "./app.js?v=3", "./manifest.json"];
+const CACHE = "nobet-takvimi-v4-premium";
+const FILES = ["./", "./index.html", "./app.js?v=4", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });

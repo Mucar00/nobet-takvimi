@@ -56,25 +56,17 @@ h1 { font-size: clamp(20px, 5.6vw, 28px); font-weight: 720; letter-spacing: -.03
 }
 .stats span { color: #c3c2ca; font-size: 13px; font-weight: 550; }
 .stats strong { font-size: 27px; font-weight: 730; font-variant-numeric: tabular-nums; }
-.panel {
-  background: #202127; border: 1px solid #33343c; border-radius: 17px;
-  padding: 15px; margin-top: 15px;
-}
-.panel h2 { font-size: 16px; margin: 0 0 7px; font-weight: 700; }
-.hint { color: #b3b3bf; font-size: 13px; margin: 0 0 12px; }
 textarea {
   width: 100%; resize: vertical; min-height: 76px; max-height: 45dvh; border: 1px solid #42434d;
   background: #17181d; color: #f5f4f6; border-radius: 11px; padding: 11px 12px;
   font: inherit; font-size: 16px; line-height: 1.45;
 }
 textarea::placeholder { color: #93939f; }
-.actions { display: flex; gap: 10px; margin-top: 9px; }
 .action, .menu-button, .cancel {
   border: 1px solid #474750; border-radius: 12px; padding: 11px 14px; min-height: 44px;
   background: #34353d; color: #f6f4f6; font-size: 14px; font-weight: 650;
 }
 .danger, .menu-button.danger { background: #632b37; border-color: #985362; }
-footer { color: #a3a3ae; font-size: 12px; text-align: center; line-height: 1.5; margin-top: 15px; }
 .overlay {
   position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
   padding: 20px; z-index: 20; background: #08080caa;
@@ -117,21 +109,11 @@ footer { color: #a3a3ae; font-size: 12px; text-align: center; line-height: 1.5; 
 <div class="week" id="week"></div>
 <div class="calendar" id="calendar"></div>
 <div class="stats"><span>Aylık nöbet sayısı</span><strong id="count">0</strong></div>
-<section class="panel">
- <h2 id="selected-title">Gün seç</h2>
- <p class="hint">Nöbet tuttuğun doktorların isimlerini yaz.</p>
- <textarea aria-labelledby="selected-title" id="note" placeholder="Örn. Ahmet Yılmaz, Mehmet Demir..."></textarea>
- <div class="actions">
-  <button class="action danger" id="clear">Notu sil</button>
- </div>
-</section>
-<footer>Nöbet eklemek veya kaldırmak için güne uzun bas.</footer>
-
 <div class="overlay" id="note-overlay" role="dialog" aria-modal="true" aria-labelledby="note-dialog-title">
  <div class="dialog">
   <h2 id="note-dialog-title"></h2>
   <p id="note-preview"></p>
-  <textarea aria-labelledby="note-dialog-title" id="popup-note" hidden placeholder="Birlikte nöbet tuttuğun doktorların isimleri..."></textarea>
+  <textarea aria-labelledby="note-dialog-title" id="popup-note" hidden placeholder="Birlikte nöbet tuttuğun doktorların isimleri..." enterkeyhint="done"></textarea>
   <div class="dialog-actions">
    <button class="action" id="edit-note">Düzenle</button>
    <button class="action" id="save-popup-note" hidden>Kaydet</button>
@@ -146,5 +128,5 @@ footer { color: #a3a3ae; font-size: 12px; text-align: center; line-height: 1.5; 
   <button class="cancel" id="close-menu">Vazgeç</button>
  </div>
 </div>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>
